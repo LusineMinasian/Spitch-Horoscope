@@ -134,6 +134,7 @@ summary::-webkit-details-marker{ display:none; }
     <p class="abbr" id="rAbbr"></p>
     <div class="card" id="rCard">
       <p class="forecast" id="rText"></p>
+      <button class="ghost" id="tap" hidden style="margin:0 0 14px">Tap to hear your forecast</button>
       <dl class="facts"><dt>Lucky number</dt><dd id="rLucky"></dd><dt>Best match</dt><dd id="rMatch"></dd></dl>
     </div>
     <div class="again" id="again">
@@ -216,23 +217,26 @@ let soundOn=true; const audio=new Audio(); audio.preload='auto'; let audioOK=fal
 $('sound').onclick=()=>{ soundOn=!soundOn; $('sound').textContent=soundOn?'Sound on':'Sound off'; $('sound').setAttribute('aria-pressed',soundOn); if(!soundOn){ audio.pause(); speechSynthesis&&speechSynthesis.cancel(); } };
 function speechText(s){ return `Born under ${s.sign}, you are ${s.product}. ${s.text} Your lucky number: ${s.lucky}. Your best match: ${s.match}.`; }
 function primeAudio(s){ audioOK=false; audio.src=`audio/${s.id}.mp3`;
-  audio.oncanplaythrough=()=>{audioOK=true;}; audio.onerror=()=>{audioOK=false;};
+  fetch(audio.src,{method:'HEAD',cache:'no-store'}).then(r=>{ const t=r.headers.get('content-type')||''; audioOK = r.ok && !/text\/html/.test(t); }).catch(()=>{ audioOK=false; });
+  audio.onerror=()=>{audioOK=false;};
   audio.muted=true; const p=audio.play(); if(p) p.then(()=>{audio.pause(); audio.currentTime=0; audio.muted=false;}).catch(()=>{audio.muted=false;});
   if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u);}catch(e){} } }
 function pickVoice(){ const v=speechSynthesis.getVoices(); return v.find(x=>/en-GB/.test(x.lang)&&/female|Serena|Kate|Martha|Google UK English Female/i.test(x.name)) || v.find(x=>/^en/.test(x.lang)) || null; }
 function speak(s, onWord, onEnd){
   const words=$('rText').querySelectorAll('.w'); let i=0; const light=n=>{ while(i<n && i<words.length){ words[i++].classList.add('lit'); } };
-  if(soundOn && audioOK){ audio.currentTime=0; audio.muted=false; audio.play().then(()=>{
+  $('tap').hidden=true;
+  if(soundOn && audioOK){ audio.currentTime=0; audio.muted=false; audio.volume=1; audio.play().then(()=>{
       const total=audio.duration||words.length/2.6; const lead=(s.sign.length+s.product.length)/14; // seconds of intro before forecast
       const tick=()=>{ const t=audio.currentTime-lead; light(Math.floor(Math.max(0,t)/(total-lead-2.5)*words.length)); if(!audio.ended && !audio.paused) requestAnimationFrame(tick); else { light(words.length); onEnd(); } };
-      tick(); }).catch(()=>fallback()); return; }
+      tick(); }).catch(()=>{ $('tap').hidden=false; light(words.length); onEnd(); }); return; }
   fallback();
   function fallback(){
     if(soundOn && 'speechSynthesis' in window){ const u=new SpeechSynthesisUtterance(speechText(s)); const v=pickVoice(); if(v) u.voice=v; u.rate=.96; u.pitch=1.05;
       const pre=`Born under ${s.sign}, you are ${s.product}. `.length;
       u.onboundary=e=>{ if(e.name&&e.name!=='word') return; const c=e.charIndex-pre; if(c>0) light(s.text.slice(0,c).split(/\s+/).length); };
       let done=false; const fin=()=>{ if(done) return; done=true; light(words.length); onEnd(); };
-      u.onend=fin; u.onerror=fin; speechSynthesis.cancel(); speechSynthesis.speak(u);
+      u.onend=fin; u.onerror=fin; speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);
+      setTimeout(()=>{ if(!done && !speechSynthesis.speaking){ $('tap').hidden=false; } }, 1800);
       // timer fallback if no boundary events
       const per=360; let k=0; const iv=setInterval(()=>{ if(done){clearInterval(iv);return;} if(i<=k) light(++k); }, per);
     } else { let k=0; const iv=setInterval(()=>{ light(++k); if(k>=words.length){ clearInterval(iv); setTimeout(onEnd,600); } }, reduce?20:170); }
@@ -267,6 +271,7 @@ function showResult(s){
   setTimeout(()=>$('rAbbr').classList.add('in'), after);
   setTimeout(()=>{ $('rCard').classList.add('in'); speak(s, null, ()=>{ $('again').classList.add('in'); burst(60); }); }, after+400);
 }
+$('tap').onclick=()=>{ if(!current) return; $('tap').hidden=true; $('rText').querySelectorAll('.w').forEach(w=>w.classList.remove('lit')); speak(current,null,()=>$('again').classList.add('in')); };
 $('replay').onclick=()=>{ if(!current) return; $('rText').querySelectorAll('.w').forEach(w=>w.classList.remove('lit')); $('again').classList.remove('in'); speak(current,null,()=>$('again').classList.add('in')); };
 $('yes').onclick=()=>{ audio.pause(); if('speechSynthesis' in window) speechSynthesis.cancel(); $('reveal').classList.remove('on'); spinning=false; $('spin').disabled=false; idle=true;
   daySel.value=''; monSel.value=''; $('hint').textContent='New birthday, new destiny.'; scrollTo({top:0,behavior:reduce?'auto':'smooth'}); };

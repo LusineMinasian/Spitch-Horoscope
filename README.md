@@ -2,9 +2,11 @@
 
 A one-page site: enter your birthday, spin the wheel, get your Spitch product horoscope with voice-over.
 
-## 1. Generate the voice-over (once)
+## 1. Voice-over
 
-Requires Node 18 or newer.
+The 12 MP3 files in `audio/` are already included (open-source Piper voice). You can skip this step.
+
+Optional: to replace them with an OpenAI voice, run (Node 18 or newer):
 
     cd spitch-horoscope
     OPENAI_API_KEY=sk-your-new-key node generate-audio.mjs
