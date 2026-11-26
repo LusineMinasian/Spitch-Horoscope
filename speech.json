@@ -1,0 +1,50 @@
+[
+ {
+  "id": "agent-training",
+  "speech": "Born under Capricorn, you are Agent Training. Hard-working, ambitious and permanently receiving new requirements, and the stars already see the next batch on the horizon. January brings career growth: banks, retailers and car dealers are lining up for training sessions. Warning: with Mercury in retrograde, your lesson generator may get creative with names and languages. Embrace your inner polyglot. Your lucky number: ∞ (new requirements). Your best match: Speech Analytics (slide 7 says you have to end up there anyway)."
+ },
+ {
+  "id": "virtual-assistant",
+  "speech": "Born under Aquarius, you are Virtual Assistant. Visionary, talkative and slightly ahead of its time. You already speak voice and text, and this month you go fully speech-to-speech on your own pipeline, which keeps model costs low and the CFO smiling. Avoid long talks with Aries: the Adversarial Bot has been trying to break you since birth. Practise saying “Grüezi” with confidence. Your lucky number: 24/7. Your best match: Knowledge Agent."
+ },
+ {
+  "id": "face-to-face-recorder",
+  "speech": "Born under Pisces, you are Face-to-Face Recorder. Quiet, sensitive and an excellent listener. While everyone else chases calls, you sit in the bank branch and hear what people really say when there is no hold music. March is a month of deep feelings: someone at the counter will finally say something interesting. Remember the Pisces rule: consent first, emotions second. Your lucky number: 1 (strictly one-on-one). Your best match: Speech Analytics, who turns your feelings into dashboards."
+ },
+ {
+  "id": "adversarial-bot",
+  "speech": "Born under Aries, you are Adversarial Bot. Not in the circle, but you crashed the party anyway. Classic Aries. Impulsive, combative and paid to attack other bots. The stars say you will open many doors with customers in April, but remember the prophecy: every fight must end in Speech Analytics. Channel your rage into test reports. Your lucky number: 404. Your best match: Nobody. That is the whole point.."
+ },
+ {
+  "id": "speech-analytics",
+  "speech": "Born under Taurus, you are Speech Analytics. Reliable, stubborn and the one who pays the bills. Everyone calls you “the entry point”, which is Taurus for “everyone comes to you first”. In May expect more quick pilots and Agent Assist data moving into your dashboards. Venus advises: enjoy the attention, but share the spotlight. Your lucky number: 100 (% of calls analysed). Your best match: Everyone. They all need you.."
+ },
+ {
+  "id": "chat-platform",
+  "speech": "Born under Gemini, you are Chat Platform. Two-faced in the best possible way: you talk to customers and consultants at the same time, in many languages, and now even on WhatsApp. June is full of conversations, migrations and new clouds. Your only weakness: sometimes you simply cannot close a chat. Mars recommends practising goodbyes. Your lucky number: 2 (one for each side of the chat). Your best match: Agent Assist."
+ },
+ {
+  "id": "agent-assist",
+  "speech": "Born under Cancer, you are Agent Assist. Caring, protective and always whispering the right answer to someone else. In July you move in with Microsoft Teams and start writing summaries so nobody else has to. The stars warn of emotional exhaustion from helping everyone all the time. Remember: you deserve a little assistance too. Your lucky number: 1 (the agent you saved today). Your best match: Quality Management, as soon as it stops judging you."
+ },
+ {
+  "id": "collaborative-ai-contact-center",
+  "speech": "Born under Leo, you are Collaborative AI Contact Center. The star of every slide. You define the roadmap, lead every strategic conversation and appear in every big plan. Leo season suits you perfectly: all eyes are on you, and nobody is quite sure where you end and the TX Platform begins. Shine bright, but let the humans keep governing. Your lucky number: ∞ (slides you appear on). Your best match: The CEO."
+ },
+ {
+  "id": "quality-management",
+  "speech": "Born under Virgo, you are Quality Management. Precise, analytical and secretly scoring everyone’s calls, including this horoscope (7/10, needs more empathy). Already live in production, you will spend September perfecting your checklists. Saturn suggests relaxing a little: not every “ehm” is a compliance breach. Your lucky number: 100 (the score nobody ever gets). Your best match: Agent Training, who fixes whatever you find."
+ },
+ {
+  "id": "digital-gateway",
+  "speech": "Born under Libra, you are Digital Gateway. Diplomatic and balanced, you stand between the channels and make sure everyone gets along. Like every Libra you hate conflict, so you quietly route everything to the right place and never complain. In October the stars ask the big question: does everyone at Spitch know what you actually do? Libra answers: it is about harmony, not fame. Your lucky number: 0 (dropped messages). Your best match: Chat Platform."
+ },
+ {
+  "id": "voice-biometrics",
+  "speech": "Born under Scorpio, you are Voice Biometrics. Mysterious, suspicious and very hard to fool: you know who someone is from the sound of their voice. Scorpio trusts no one, and in the age of AI callers and deepfakes, honestly, who can blame you. November brings a freshly calibrated environment and a renewed sense of purpose. Avoid anyone who starts with “It’s me, trust me”. Your lucky number: 1 (there is only one real you). Your best match: Nobody, until verified."
+ },
+ {
+  "id": "knowledge-agent",
+  "speech": "Born under Sagittarius, you are Knowledge Agent. The philosopher of the zodiac: you know everything, quote the documentation and still want to learn more. From public administration to banking, you travel far to answer people’s questions. December brings wisdom and one important life lesson: “I don’t know” is also a valid answer. Your lucky number: 42. Your best match: Virtual Assistant, who finally gets the right answers."
+ }
+]
